@@ -1,0 +1,170 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Сравнение правил при коммерческой отсрочке</title>
+  <style>
+    * { box-sizing: border-box; }
+    body { margin: 0; background: #fff; color: #171717; font: 16px/1.2 Arial, sans-serif; }
+    main { max-width: 757px; margin: auto; padding: 13px 22px 14px; }
+    .inputs {
+      display: grid;
+      grid-template-columns: 38% 1fr;
+      gap: 11px 6px;
+      padding: 13px 19px 15px;
+      border: 1.5px solid #e98f85;
+      border-radius: 15px;
+    }
+    .wide { grid-column: 1 / -1; }
+    .label { display: block; margin-bottom: 4px; }
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 21px;
+      padding: 1px 9px;
+      background: #d14b3a;
+      border-radius: 9px;
+      color: #fff;
+      font-variant-numeric: tabular-nums;
+    }
+    .edit { gap: 3px; cursor: text; }
+    .edit::after { content: '✎'; font-size: 15px; margin-left: 3px; }
+    input {
+      width: 3.9ch;
+      min-width: 2ch;
+      padding: 0;
+      appearance: none;
+      border: 0;
+      border-radius: 0;
+      border-bottom: 1px solid currentColor;
+      background: transparent;
+      color: inherit;
+      font: inherit;
+      text-align: center;
+    }
+    .edit:focus-within { outline: 2px solid #873225; outline-offset: 2px; }
+    input:focus { outline: none; }
+    .note, .error { margin: 0; }
+    .error { color: #9b3024; font-size: .88em; }
+    table { width: 100%; margin-top: 21px; border-collapse: collapse; table-layout: fixed; }
+    col:first-child { width: 37%; }
+    col:nth-child(2) { width: 34%; }
+    th, td { padding: 5px 0; vertical-align: middle; }
+    th { font-weight: normal; }
+    th[scope="row"] { text-align: left; padding-right: 10px; }
+    thead th { padding-top: 0; padding-bottom: 9px; }
+    thead th:nth-child(2), td:nth-child(2) { padding-right: min(4vw, 30px); }
+    .heading { display: block; padding: 1px 3px; border: 1px solid #df7768; border-radius: 9px; }
+    thead th:last-child .heading { border-color: #f28a50; }
+    td .pill { width: 100%; text-align: center; }
+    td:last-child .pill { background: #eb6d24; }
+    @media (max-width: 560px) {
+      body { font-size: 14px; }
+      main { padding-inline: 10px; }
+      .inputs { grid-template-columns: 1fr 1.15fr; padding-inline: 10px; }
+      col:first-child { width: 42%; }
+      col:nth-child(2) { width: 29%; }
+      thead th:nth-child(2), td:nth-child(2) { padding-right: 5px; }
+      td .pill { padding-inline: 3px; }
+      th[scope="row"] { padding-right: 5px; overflow-wrap: anywhere; }
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <section class="inputs" aria-label="Исходные данные">
+      <div class="wide">
+        <label class="label" id="cost-label" for="cost">Себестоимость продукции</label>
+        <label class="pill edit" for="cost"><span aria-hidden="true">₽</span><input id="cost" type="text" inputmode="decimal" value="8" maxlength="11" autocomplete="off" aria-labelledby="cost-label unit" aria-describedby="hint"><span id="unit">млн</span></label>
+      </div>
+      <div>
+        <span class="label">Цена при немедленной оплате</span>
+        <span class="pill">₽10 млн</span>
+      </div>
+      <div>
+        <label class="label" id="price-label" for="price">Цена при коммерческой отсрочке на два года</label>
+        <label class="pill edit" for="price"><span aria-hidden="true">₽</span><input id="price" type="text" inputmode="decimal" value="12" maxlength="11" autocomplete="off" aria-labelledby="price-label unit" aria-describedby="hint"><span aria-hidden="true">млн</span></label>
+      </div>
+      <p class="note wide" id="hint">Для упрощения расчета суммы приведены без НДС. Суммы с карандашом можно менять.</p>
+      <p class="error wide" id="error" role="status" hidden></p>
+    </section>
+    <table aria-label="Сравнение прежних и новых правил">
+      <colgroup><col><col><col></colgroup>
+      <thead><tr><td></td><th scope="col"><span class="heading">По прежним правилам</span></th><th scope="col"><span class="heading">По новым правилам</span></th></tr></thead>
+      <tbody>
+        <tr><th scope="row">Стоимость договора</th><td><span class="pill" data-result="price">₽12 млн</span></td><td><span class="pill" data-result="price">₽12 млн</span></td></tr>
+        <tr><th scope="row">Выручка</th><td><span class="pill" data-result="price">₽12 млн</span></td><td><span class="pill">₽10 млн</span></td></tr>
+        <tr><th scope="row">Себестоимость</th><td><span class="pill" data-result="cost">₽8 млн</span></td><td><span class="pill" data-result="cost">₽8 млн</span></td></tr>
+        <tr><th scope="row">Валовая прибыль</th><td><span class="pill" data-result="oldProfit">₽4 млн</span></td><td><span class="pill" data-result="newProfit">₽2 млн</span></td></tr>
+        <tr><th scope="row">Валовая рентабельность</th><td><span class="pill" data-result="oldMargin">33,3%</span></td><td><span class="pill" data-result="newMargin">20,0%</span></td></tr>
+        <tr><th scope="row">Процентный доход за весь срок отсрочки</th><td><span class="pill">—</span></td><td><span class="pill" data-result="interest">₽2 млн</span></td></tr>
+        <tr><th scope="row">Сумма поступлений по договору</th><td><span class="pill" data-result="price">₽12 млн</span></td><td><span class="pill" data-result="price">₽12 млн</span></td></tr>
+      </tbody>
+    </table>
+  </main>
+  <script>
+    const immediatePrice = 10;
+    const costInput = document.querySelector('#cost');
+    const priceInput = document.querySelector('#price');
+    const error = document.querySelector('#error');
+    const cells = document.querySelectorAll('[data-result]');
+    const decimal = new Intl.NumberFormat('ru-RU', { maximumFractionDigits: 3 });
+    const percentage = new Intl.NumberFormat('ru-RU', {
+      style: 'percent', minimumFractionDigits: 1, maximumFractionDigits: 1
+    });
+
+    function parseAmount(input) {
+      const value = input.value.trim();
+      input.style.width = Math.max(2, value.length + 0.6) + 'ch';
+      return /^\d{1,7}(?:[.,]\d{0,3})?$/.test(value) ? Number(value.replace(',', '.')) : NaN;
+    }
+
+    function money(value) {
+      if (!Number.isFinite(value)) return '…';
+      const sign = value < 0 ? '−' : '';
+      return sign + '₽' + decimal.format(Math.abs(value)) + ' млн';
+    }
+
+    function margin(value) {
+      return Number.isFinite(value) ? percentage.format(value).replace(/\s/g, '').replace('-', '−') : '…';
+    }
+
+    function update() {
+      const cost = parseAmount(costInput);
+      const enteredPrice = parseAmount(priceInput);
+      const price = enteredPrice >= immediatePrice ? enteredPrice : NaN;
+      const oldProfit = price - cost;
+      const newProfit = immediatePrice - cost;
+      const values = {
+        price: money(price),
+        cost: money(cost),
+        oldProfit: money(oldProfit),
+        newProfit: money(newProfit),
+        oldMargin: margin(oldProfit / price),
+        newMargin: margin(newProfit / immediatePrice),
+        interest: money(price - immediatePrice)
+      };
+
+      for (const cell of cells) cell.textContent = values[cell.dataset.result];
+
+      const messages = [];
+      if (Number.isNaN(cost)) messages.push('Введите неотрицательную себестоимость в млн руб.');
+      if (Number.isNaN(enteredPrice)) {
+        messages.push('Введите цену при отсрочке в млн руб.');
+      } else if (Number.isNaN(price)) {
+        messages.push('В этом примере цена при отсрочке должна быть не ниже 10 млн руб.');
+      }
+      error.textContent = messages.join(' ');
+      error.hidden = messages.length === 0;
+      costInput.setAttribute('aria-invalid', String(Number.isNaN(cost)));
+      priceInput.setAttribute('aria-invalid', String(Number.isNaN(price)));
+    }
+
+    costInput.addEventListener('input', update);
+    priceInput.addEventListener('input', update);
+    update();
+  </script>
+</body>
+</html>
