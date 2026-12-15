@@ -7,7 +7,7 @@
   <style>
     * { box-sizing: border-box; }
     body { margin: 0; background: #fff; color: #171717; font: 16px/1.2 Arial, sans-serif; }
-    main { max-width: 757px; margin: auto; padding: 13px 22px 14px; }
+    main { width: 757px; margin: auto; padding: 13px 0 14px; }
     .inputs {
       display: grid;
       grid-template-columns: 38% 1fr;
@@ -62,7 +62,6 @@
     td:last-child .pill { background: #eb6d24; }
     @media (max-width: 560px) {
       body { font-size: 14px; }
-      main { padding-inline: 10px; }
       .inputs { grid-template-columns: 1fr 1.15fr; padding-inline: 10px; }
       col:first-child { width: 42%; }
       col:nth-child(2) { width: 29%; }
