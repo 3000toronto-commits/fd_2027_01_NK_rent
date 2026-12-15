@@ -30,7 +30,9 @@
       font-variant-numeric: tabular-nums;
     }
     .edit { gap: 3px; cursor: text; }
-    .edit::after { content: '✎'; font-size: 15px; margin-left: 3px; }
+    .edit::after, .hint-pencil::before { content: '✎'; font-size: 15px; }
+    .edit::after { margin-left: 3px; }
+    .hint-pencil { color: #d14b3a; }
     input {
       width: 3.9ch;
       min-width: 2ch;
@@ -86,7 +88,7 @@
         <label class="label" id="price-label" for="price">Цена при коммерческой отсрочке на два года</label>
         <label class="pill edit" for="price"><span aria-hidden="true">₽</span><input id="price" type="text" inputmode="decimal" value="12" maxlength="11" autocomplete="off" aria-labelledby="price-label unit" aria-describedby="hint"><span aria-hidden="true">млн</span></label>
       </div>
-      <p class="note wide" id="hint">Для упрощения расчета суммы приведены без НДС. Суммы с карандашом можно менять.</p>
+      <p class="note wide" id="hint">Для упрощения расчета суммы приведены без НДС. <span class="hint-pencil" aria-hidden="true"></span>&nbsp;Суммы с карандашом можно менять.</p>
       <p class="error wide" id="error" role="status" hidden></p>
     </section>
     <table aria-label="Сравнение прежних и новых правил">
